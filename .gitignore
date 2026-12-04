@@ -1,0 +1,5 @@
+~$*
+
+# CV source and Word file are kept privately outside this repo
+*.docx
+cv/

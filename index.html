@@ -1,825 +1,272 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Saleem Jan — .NET Developer</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    :root {
-      --bg-dark: #0a0e14;
-      --bg-darker: #050709;
-      --bg-card: #111827;
-      --bg-hover: #1a202c;
-      --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --accent-teal: #14b8a6;
-      --accent-blue: #3b82f6;
-      --accent-purple: #8b5cf6;
-      --border-color: rgba(255,255,255,0.05);
-    }
-
-    html, body {
-      height: 100%;
-      background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      color: var(--text-primary);
-      line-height: 1.6;
-    }
-
-    /* Smooth scrolling */
-    html { scroll-behavior: smooth; }
-
-    body {
-      overflow-x: hidden;
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Header Navigation */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(10, 14, 20, 0.8);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-color);
-      padding: 20px 0;
-    }
-
-    .header-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    .logo {
-      font-size: 24px;
-      font-weight: 700;
-      background: linear-gradient(135deg, var(--accent-teal), var(--accent-blue));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      transition: transform 0.3s ease;
-    }
-
-    .logo:hover {
-      transform: scale(1.05);
-    }
-
-    nav a {
-      margin-left: 32px;
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      transition: color 0.3s ease;
-      position: relative;
-    }
-
-    nav a:hover {
-      color: var(--accent-teal);
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 80px 0 60px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-content {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: center;
-      animation: fadeInUp 0.8s ease;
-    }
-
-    .hero-text h1 {
-      font-size: clamp(36px, 6vw, 56px);
-      font-weight: 700;
-      margin-bottom: 20px;
-      line-height: 1.2;
-      letter-spacing: -0.5px;
-    }
-
-    .hero-text .title {
-      display: inline-block;
-      background: linear-gradient(135deg, var(--accent-teal), var(--accent-blue));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      font-size: clamp(24px, 4vw, 40px);
-    }
-
-    .hero-text p {
-      color: var(--text-secondary);
-      font-size: 16px;
-      margin-bottom: 30px;
-      max-width: 500px;
-      line-height: 1.8;
-    }
-
-    .hero-cta {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 40px;
-    }
-
-    .btn {
-      padding: 12px 28px;
-      border-radius: 8px;
-      border: none;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent-teal), var(--accent-blue));
-      color: white;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(20, 184, 166, 0.3);
-    }
-
-    .btn-secondary {
-      background: var(--bg-hover);
-      color: var(--text-primary);
-      border: 1px solid var(--border-color);
-    }
-
-    .btn-secondary:hover {
-      background: var(--bg-card);
-      border-color: var(--accent-teal);
-    }
-
-    .hero-info {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      padding-top: 30px;
-      border-top: 1px solid var(--border-color);
-    }
-
-    .info-item {
-      animation: fadeInUp 0.8s ease 0.2s both;
-    }
-
-    .info-label {
-      color: var(--text-muted);
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 8px;
-      font-weight: 600;
-    }
-
-    .info-value {
-      color: var(--text-primary);
-      font-size: 16px;
-      font-weight: 600;
-    }
-
-    .hero-visual {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      animation: fadeInUp 0.8s ease 0.4s both;
-    }
-
-    .avatar-circle {
-      width: 280px;
-      height: 280px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, rgba(20, 184, 166, 0.2), rgba(59, 130, 246, 0.2));
-      border: 2px solid var(--border-color);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 80px;
-      font-weight: 700;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .avatar-circle::before {
-      content: '';
-      position: absolute;
-      inset: -50%;
-      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
-      animation: shimmer 3s infinite;
-    }
-
-    @keyframes shimmer {
-      0% { transform: translateX(-100%) translateY(-100%); }
-      100% { transform: translateX(100%) translateY(100%); }
-    }
-
-    .avatar-circle div {
-      position: relative;
-      z-index: 1;
-      background: linear-gradient(135deg, var(--accent-teal), var(--accent-blue));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    /* Skills Section */
-    .section {
-      padding: 80px 0;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .section-title {
-      font-size: 36px;
-      font-weight: 700;
-      margin-bottom: 60px;
-      position: relative;
-      display: inline-block;
-    }
-
-    .section-title::after {
-      content: '';
-      position: absolute;
-      bottom: -12px;
-      left: 0;
-      width: 60px;
-      height: 4px;
-      background: linear-gradient(90deg, var(--accent-teal), var(--accent-blue));
-      border-radius: 2px;
-    }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
-    }
-
-    .skill-tag {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      padding: 12px 16px;
-      border-radius: 8px;
-      color: var(--text-secondary);
-      font-size: 14px;
-      font-weight: 500;
-      transition: all 0.3s ease;
-      cursor: default;
-      text-align: center;
-    }
-
-    .skill-tag:hover {
-      background: var(--bg-hover);
-      border-color: var(--accent-teal);
-      color: var(--accent-teal);
-      transform: translateY(-4px);
-      box-shadow: 0 8px 16px rgba(20, 184, 166, 0.2);
-    }
-
-    /* Cards */
-    .card {
-      background: linear-gradient(135deg, var(--bg-card), rgba(255,255,255,0.02));
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 32px;
-      transition: all 0.3s ease;
-      animation: fadeInUp 0.6s ease;
-    }
-
-    .card:hover {
-      background: linear-gradient(135deg, var(--bg-hover), rgba(255,255,255,0.05));
-      border-color: var(--accent-teal);
-      transform: translateY(-8px);
-      box-shadow: 0 20px 40px rgba(20, 184, 166, 0.15);
-    }
-
-    .card h3 {
-      font-size: 20px;
-      margin-bottom: 12px;
-      color: var(--text-primary);
-      font-weight: 700;
-    }
-
-    .card .meta {
-      color: var(--text-muted);
-      font-size: 13px;
-      margin-bottom: 16px;
-      font-weight: 500;
-    }
-
-    .card p {
-      color: var(--text-secondary);
-      font-size: 14px;
-      line-height: 1.7;
-      margin-bottom: 16px;
-    }
-
-    .card ul {
-      list-style: none;
-      padding: 0;
-    }
-
-    .card li {
-      color: var(--text-secondary);
-      font-size: 14px;
-      margin-bottom: 8px;
-      padding-left: 20px;
-      position: relative;
-    }
-
-    .card li::before {
-      content: '→';
-      position: absolute;
-      left: 0;
-      color: var(--accent-teal);
-    }
-
-    /* Two Column Layout */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 2fr;
-      gap: 40px;
-    }
-
-    .card-list {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-
-    /* Experience & Projects */
-    .experience-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-    }
-
-    .timeline {
-      border-left: 2px solid var(--border-color);
-      padding-left: 24px;
-      position: relative;
-    }
-
-    .timeline .card {
-      background: transparent;
-      border: none;
-      padding: 24px 0;
-    }
-
-    .timeline .card::before {
-      content: '';
-      position: absolute;
-      left: -9px;
-      top: 0;
-      width: 16px;
-      height: 16px;
-      background: linear-gradient(135deg, var(--accent-teal), var(--accent-blue));
-      border-radius: 50%;
-      box-shadow: 0 0 0 4px var(--bg-dark);
-    }
-
-    .timeline .card:hover {
-      transform: none;
-      background: transparent;
-      border: none;
-    }
-
-    /* Tags */
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 16px;
-    }
-
-    .tag {
-      background: rgba(20, 184, 166, 0.1);
-      color: var(--accent-teal);
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    /* Contact Section */
-    .contact-section {
-      background: linear-gradient(135deg, rgba(20, 184, 166, 0.05), rgba(59, 130, 246, 0.05));
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 60px;
-      text-align: center;
-    }
-
-    .contact-section h2 {
-      font-size: 36px;
-      margin-bottom: 20px;
-    }
-
-    .contact-section p {
-      color: var(--text-secondary);
-      margin-bottom: 40px;
-      max-width: 500px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .contact-links {
-      display: flex;
-      gap: 16px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .contact-links a {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 24px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      transition: all 0.3s ease;
-    }
-
-    .contact-links a:hover {
-      background: linear-gradient(135deg, var(--accent-teal), var(--accent-blue));
-      color: white;
-      border-color: transparent;
-      transform: translateY(-2px);
-    }
-
-    /* Footer */
-    footer {
-      padding: 40px 0;
-      border-top: 1px solid var(--border-color);
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 14px;
-    }
-
-    /* Animations */
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      .hero-content {
-        grid-template-columns: 1fr;
-        gap: 40px;
-      }
-
-      .hero-visual {
-        display: none;
-      }
-
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-info {
-        grid-template-columns: 1fr;
-      }
-
-      nav {
-        display: none;
-      }
-
-      .section-title {
-        font-size: 28px;
-      }
-
-      .contact-section {
-        padding: 40px 20px;
-      }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saleem Jan | .NET Developer | POS, ERP, Desktop, Web &amp; Mobile Apps</title>
+  <meta name="description" content="Saleem Jan, .NET Developer from Swabi / Islamabad, Pakistan. I build POS, ERP and business software with C#, ASP.NET Core, WPF, Blazor, Flutter and React. Open to jobs and freelance projects.">
+  <meta name="author" content="Saleem Jan">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0c1116">
+  <link rel="canonical" href="https://saleemjanofficial.github.io/saleemjan-portfolio/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Saleem Jan">
+  <meta property="og:title" content="Saleem Jan | .NET Developer">
+  <meta property="og:description" content="POS, ERP and business software: desktop (WPF), web (ASP.NET Core, Blazor, React) and mobile (Flutter).">
+  <meta property="og:url" content="https://saleemjanofficial.github.io/saleemjan-portfolio/">
+  <meta property="og:image" content="https://saleemjanofficial.github.io/saleemjan-portfolio/assets/img/saleem-avatar.jpg">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314b8a6'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='28' fill='%230c1116'%3ESJ%3C/text%3E%3C/svg%3E">
+
+  <script>
+    /* Pick the saved theme (or the system theme) before the page paints */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Saleem Jan",
+    "jobTitle": ".NET Developer",
+    "worksFor": { "@type": "Organization", "name": "ARK IT Services" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Swabi / Islamabad", "addressCountry": "PK" },
+    "email": "mailto:Saleemjan3344@gmail.com",
+    "url": "https://saleemjanofficial.github.io/saleemjan-portfolio/",
+    "image": "https://saleemjanofficial.github.io/saleemjan-portfolio/assets/img/saleem-avatar.jpg",
+    "sameAs": [
+      "https://www.linkedin.com/in/saleemjanofficial/",
+      "https://github.com/SaleemJanOfficial"
+    ],
+    "knowsAbout": ["C#", ".NET", "ASP.NET Core", "WPF", "Blazor", "Flutter", "React", "SignalR", "SQL Server", "POS systems", "ERP systems"]
+  }
+  </script>
 </head>
 <body>
-  <!-- Header Navigation -->
-  <header>
-    <div class="header-content">
-      <div class="logo">SJ</div>
-      <nav>
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="#home" aria-label="Saleem Jan, home">
+        <span class="brand-mark" aria-hidden="true">SJ</span>
+        <span class="brand-name">Saleem Jan</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="#what-i-do">What I do</a>
+        <a href="#platform">Platform</a>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#career">Career</a>
         <a href="#contact">Contact</a>
       </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">
+          <svg class="icon theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+        </button>
+        <a class="icon-btn hide-sm" data-link="github" href="https://github.com/SaleemJanOfficial" target="_blank" rel="noopener" aria-label="GitHub profile">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+        </a>
+        <a class="btn btn-primary btn-sm hide-sm" data-wa="" href="https://wa.me/923108291930" target="_blank" rel="noopener">Let's talk</a>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="hero-content">
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <div class="badges">
+          <span class="badge badge-live"><span class="dot" aria-hidden="true"></span>Open to jobs &amp; freelance</span>
+        </div>
+        <h1>
+          <span class="hero-name">Saleem Jan</span>
+          <span class="hero-role">.NET Developer</span>
+        </h1>
+        <p class="hero-lead">From the shop counter to the kitchen screen to the rider's phone, I build the software that <strong>keeps restaurants and stores running</strong>.</p>
+        <p class="hero-sub">Since 2024 at ARK IT Services, shipping WPF, ASP.NET Core, Blazor, React and Flutter apps for the Moneypex POS &amp; ERP suite.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#work">See my work</a>
+          <a class="btn btn-ghost" data-link="cvPdf" href="assets/Saleem-Jan-CV.pdf" target="_blank" rel="noopener">Download CV</a>
+        </div>
+        <ul class="hero-points">
+          <li>Swabi / Islamabad, Pakistan</li>
+          <li>Full-time roles &amp; freelance</li>
+          <li>English, Urdu, Pashto</li>
+        </ul>
+      </div>
+      <div class="hero-visual">
+        <div class="photo-frame">
+          <img src="assets/img/saleem-profile.jpg" width="720" height="900" alt="Saleem Jan, .NET Developer">
+        </div>
+        <div class="float-card float-a" aria-hidden="true">
+          <span class="float-k">C# · .NET 8</span>
+          <span class="float-v">ASP.NET Core · WPF</span>
+        </div>
+        <div class="float-card float-b" aria-hidden="true">
+          <span class="float-k">Blazor · Flutter</span>
+          <span class="float-v">React · SignalR</span>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="stats" id="stats"></div>
+    </div>
+  </section>
+
+  <main id="main">
+    <!-- What I do -->
+    <section class="section alt" id="what-i-do" aria-labelledby="what-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">What I do</p>
+            <h2 id="what-title">One developer, three screens</h2>
+          </div>
+          <p class="section-lead">Most of my work connects all three: an order starts on a phone or a website, lands on a desktop till and ends up in a report on the web.</p>
+        </div>
+        <div class="pillars" id="pillars"></div>
+        <div class="specialties">
+          <h3 class="specialties-title">Where I am strongest</h3>
+          <ul class="specialty-list" id="specialties"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Platform diagram -->
+    <section class="section" id="platform" aria-labelledby="platform-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Platform</p>
+            <h2 id="platform-title">The restaurant system I work on</h2>
+          </div>
+          <p class="section-lead">Every app below talks to one cloud API in real time. Pick any part to see what it does and how I built it.</p>
+        </div>
+        <div class="platform" id="platform-map"></div>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section class="section alt" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Work</p>
+            <h2 id="work-title">Software in daily use</h2>
+          </div>
+          <p class="section-lead">Most of these are part of the Moneypex POS &amp; ERP suite at ARK IT Services. Client names are not shown.</p>
+        </div>
+        <div class="filters" id="project-filters" role="group" aria-label="Filter projects"></div>
+        <div class="work-grid" id="project-grid"></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
         <div>
-          <h1>
-            <span class="title">.NET Developer</span><br>
-            Building Web & Desktop Applications
-          </h1>
-          <p>
-            Passionate developer crafting robust, scalable applications with C#, ASP.NET, Blazor, and modern web technologies. Currently advancing professional expertise as a Junior .NET Developer.
-          </p>
-
-          <div class="hero-cta">
-            <!-- <button class="btn btn-primary" id="downloadCv">Download CV</button> -->
-          <a href="assets/SALEEM JAN CV .pdf" class="btn btn-primary" target="_blank">View CV</a>
-
-            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
-          </div>
-
-          <div class="hero-info">
-            <div class="info-item">
-              <div class="info-label">Location</div>
-              <div class="info-value">📍 Swabi, KPK, Pakistan</div>
-            </div>
-            <div class="info-item">
-              <div class="info-label">Status</div>
-              <div class="info-value">🚀 Open to Opportunities</div>
-            </div>
-            <div class="info-item">
-              <div class="info-label">Email</div>
-              <div class="info-value">Saleemjan3344@gmail.com</div>
-            </div>
-            <div class="info-item">
-              <div class="info-label">Phone</div>
-              <div class="info-value">+92-310-8291930</div>
-            </div>
+          <p class="kicker">About</p>
+          <h2 id="about-title">A developer who knows the shop floor</h2>
+          <p>I studied Computer Science at the University of Swabi and joined ARK IT Services in January 2024. Since then I have worked on almost every part of a restaurant and retail system: the till, the kitchen screen, the rider's app, the tax link and the back office.</p>
+          <p>The problems I like best are the practical ones: an order that must reach the right screen in under a second, a till that has to keep selling when the internet drops, a bug that only shows up when two cashiers press "pay" at the same moment.</p>
+          <ul class="principles" id="principles"></ul>
+          <div class="about-cta">
+            <a class="btn btn-primary" data-link="cvPdf" href="assets/Saleem-Jan-CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+            <a class="btn btn-ghost" data-link="linkedin" href="https://www.linkedin.com/in/saleemjanofficial/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn-ghost" data-link="github" href="https://github.com/SaleemJanOfficial" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
-
-        <div class="hero-visual">
-          <div class="avatar-circle">
-            <!-- <div>SJ</div> -->
-                 <img src="assets/SaleemPic.jpg" alt="SJ" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">
-          </div>
+        <div class="card skills-card">
+          <h3>Toolbox</h3>
+          <div id="skills-list"></div>
         </div>
       </div>
     </section>
 
-    <!-- Skills Section -->
-    <section class="section" id="skills">
-      <h2 class="section-title">Skills & Expertise</h2>
-      <div class="skills-grid">
-        <div class="skill-tag">HTML/CSS/JS</div>
-        <div class="skill-tag">C#</div>
-        <div class="skill-tag">WPF</div>
-        <div class="skill-tag">ASP.NET MVC</div>
-        <div class="skill-tag">Blazor</div>
-        <div class="skill-tag">SQL Server</div>
-        <div class="skill-tag">MongoDB</div>
-        <div class="skill-tag">Entity Framework</div>
-        <div class="skill-tag">LINQ</div>
-        <div class="skill-tag">Git</div>
-        <div class="skill-tag">Bootstrap</div>
-        <div class="skill-tag">.NET MAUI</div>
-        <div class="skill-tag">React</div>
-      </div>
-    </section>
-
-    <!-- About & Experience -->
-    <!-- <section class="section" id="experience">
-      <h2 class="section-title">Experience</h2>
-      <div class="grid-2">
-        <div class="card-list">
-          <div class="card">
-            <div class="info-label">Technical Background</div>
-            <h3>DAE Electrical</h3>
-            <p class="meta">KPBTE Peshawar</p>
-          </div>
-
-          <div class="card">
-           <div class="info-label">Education</div>
-           <h3>BS Computer Science</h3>
-           <p class="meta">University of Swabi</p>
-         </div>
-
-          <div class="card">
-            <div class="info-label">Education</div>
-            <h3>Diploma of Information Technology (1 year)</h3>
-            <p class="meta">KPBTE Peshawar</p>
-          </div>
+    <!-- Career -->
+    <section class="section alt" id="career" aria-labelledby="career-title">
+      <div class="container exp-grid">
+        <div>
+          <p class="kicker">Career</p>
+          <h2 id="career-title">Experience</h2>
+          <ol class="timeline" id="timeline"></ol>
         </div>
-
-        <div class="timeline">
-          <div class="card">
-            <div class="info-label">Present Role</div>
-            <h3>Junior .NET Developer</h3>
-            <p class="meta">January 2024 – Present</p>
-            <ul>
-              <li>Developing desktop and web applications using C#.NET and SQL Server</li>
-              <li>Collaborating with senior developers for code reviews and project planning</li>
-              <li>Maintaining and updating existing software tools and databases</li>
-              <li>Implementing features and fixing bugs in production applications</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section> -->
-
-    <!-- Experience Section -->
-<section class="section" id="experience">
-  <h2 class="section-title">Experience</h2>
-  <div class="grid-2">
-    <!-- Left Column -->
-    <div class="card-list">
-      <div class="card">
-        <div class="info-label">Technical Background</div>
-        <h3>DAE Electrical</h3>
-        <p class="meta">KPBTE Peshawar</p>
-      </div>
-
-      <div class="card">
-        <div class="info-label">Education</div>
-        <h3>BS Computer Science</h3>
-        <p class="meta">University of Swabi</p>
-      </div>
-
-      <div class="card">
-        <div class="info-label">Diploma</div>
-        <h3>Diploma of Information Technology (1 Year)</h3>
-        <p class="meta">KPBTE Peshawar</p>
-      </div>
-    </div>
-
-    <!-- Right Column (Timeline) -->
-    <div class="timeline">
-      <div class="card">
-        <div class="info-label">Current Role</div>
-        <h3>Junior .NET Developer — Ark IT Services</h3>
-        <p class="meta">January 2024 – Present</p>
-        <ul>
-          <li>Developing and maintaining WPF, ASP.NET MVC, and Blazor applications.</li>
-          <li>Building responsive front-end features using JavaScript and jQuery.</li>
-          <li>Designing and integrating RESTful Web APIs with SignalR for real-time communication.</li>
-          <li>Working on Warehouse POS, Restaurant POS, and Kitchen Display System (KDS) solutions.</li>
-          <li>Collaborating with senior developers on architecture, testing, and deployment processes.</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <div class="info-label">Academic Project</div>
-        <h3>Library Management System</h3>
-        <p class="meta">Final Year Project — 2023-2024</p>
-        <ul>
-          <li>Developed a full-featured Windows Forms application using C# and SQL Server.</li>
-          <li>Demonstrated database design, UI development, and data-driven programming skills.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-    <!-- Projects Section -->
-    <section class="section" id="projects">
-      <h2 class="section-title">Key Projects</h2>
-      <div class="experience-grid">
-        <div class="card">
-          <h3>Library Management System</h3>
-          <p class="meta">Final Year Project — 2024</p>
-          <p>
-            Comprehensive Windows Forms application built with C#.NET and SQL Server. Features include user authentication, advanced book search functionality, late fee calculations, role-based access control for administrators and librarians, comprehensive reporting, and robust data validation.
-          </p>
-          <div class="tags">
-            <span class="tag">C#</span>
-            <span class="tag">Windows Forms</span>
-            <span class="tag">SQL Server</span>
-            <span class="tag">Entity Framework</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>POS & Business Solutions</h3>
-          <p class="meta">Professional Experience</p>
-          <p>
-            Developed point-of-sale utilities and business management tools. Implemented barcode generation and printing systems, created custom reporting solutions, and handled critical data migrations with SQL scripts ensuring data integrity.
-          </p>
-          <div class="tags">
-            <span class="tag">POS Systems</span>
-            <span class="tag">Data Migration</span>
-            <span class="tag">SQL Scripts</span>
-            <span class="tag">Reporting</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Web & Desktop Apps</h3>
-          <p class="meta">Ongoing Development</p>
-          <p>
-            Exploring modern technologies including ASP.NET MVC for web applications, Blazor for interactive web UIs, and WPF for desktop applications. Committed to learning MAUI for cross-platform mobile development.
-          </p>
-          <div class="tags">
-            <span class="tag">ASP.NET MVC</span>
-            <span class="tag">Blazor</span>
-            <span class="tag">WPF</span>
-            <span class="tag">.NET MAUI</span>
-          </div>
+        <div>
+          <p class="kicker">Study</p>
+          <h2 class="h2-sm">Education</h2>
+          <div class="edu-list" id="education-list"></div>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section class="section" id="contact">
-      <div class="contact-section">
-        <h2>Let's Work Together</h2>
-        <p>
-          I'm always interested in hearing about new projects and opportunities. Feel free to reach out if you'd like to collaborate or just chat about .NET development.
-        </p>
-        <div class="contact-links">
-          <a href="mailto:Saleemjan3344@gmail.com">📧 Email Me</a>
-          <a href="tel:+923108291930">📱 Call Me</a>
-          <a href="https://github.com/SaleemJanOfficial" target="_blank" rel="noopener">🐙 GitHub</a>
-          <a href="https://www.linkedin.com/in/saleemjanofficial/" target="_blank" rel="noopener">💼 LinkedIn</a>
+    <!-- Contact -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <p class="kicker">Contact</p>
+            <h2 id="contact-title">Hiring a .NET developer, or need software built?</h2>
+            <p class="section-lead">Tell me about the role or the project. For freelance work I reply with a scope, a timeline and a price.</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" data-wa="" href="https://wa.me/923108291930" target="_blank" rel="noopener">Message on WhatsApp</a>
+              <a class="btn btn-ghost" data-link="email" href="mailto:Saleemjan3344@gmail.com">Send an email</a>
+            </div>
+          </div>
+          <ul class="contact-list">
+            <li><span class="contact-k">WhatsApp / Phone</span><a data-link="phone" href="tel:+923108291930" data-text="phoneDisplay">+92 310 8291930</a></li>
+            <li><span class="contact-k">Email</span><a data-link="email" href="mailto:Saleemjan3344@gmail.com" data-text="email">Saleemjan3344@gmail.com</a></li>
+            <li><span class="contact-k">LinkedIn</span><a data-link="linkedin" href="https://www.linkedin.com/in/saleemjanofficial/" target="_blank" rel="noopener">linkedin.com/in/saleemjanofficial</a></li>
+            <li><span class="contact-k">GitHub</span><a data-link="github" href="https://github.com/SaleemJanOfficial" target="_blank" rel="noopener">github.com/SaleemJanOfficial</a></li>
+            <li><span class="contact-k">Location</span><span data-text="location">Swabi / Islamabad, Pakistan</span></li>
+          </ul>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer>
-    <p>© 2025 Saleem Jan. All rights reserved. Made with ❤️ for GitHub Pages.</p>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p>&copy; <span id="year">2026</span> Saleem Jan. .NET Developer.</p>
+      <nav aria-label="Footer">
+        <a data-link="linkedin" href="https://www.linkedin.com/in/saleemjanofficial/" target="_blank" rel="noopener">LinkedIn</a>
+        <a data-link="github" href="https://github.com/SaleemJanOfficial" target="_blank" rel="noopener">GitHub</a>
+        <a data-link="cvPdf" href="assets/Saleem-Jan-CV.pdf" target="_blank" rel="noopener">CV</a>
+      </nav>
+    </div>
   </footer>
 
-  <script>
-    // Download CV
-    document.getElementById('downloadCv').addEventListener('click', function(){
-      const cvText = `SALEEM JAN
-Phone: +92-310-8291930
-Email: Saleemjan3344@gmail.com
-Location: Swabi, KPK, Pakistan
+  <a class="wa-float" data-wa="" href="https://wa.me/923108291930" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg>
+  </a>
 
+  <dialog class="modal" id="project-modal" aria-labelledby="project-modal-title">
+    <button class="icon-btn modal-close" id="project-modal-close" type="button" aria-label="Close project details">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div id="project-modal-body"></div>
+  </dialog>
 
-OBJECTIVE:
-Seeking a challenging opportunity to demonstrate my skills and abilities in an organization working on a global scale, offering scope for career growth and professional development.
+  <noscript><p class="container noscript">Turn on JavaScript to see my projects, or download the <a href="assets/Saleem-Jan-CV.pdf">CV (PDF)</a>.</p></noscript>
 
-EXPERIENCE:
-Junior .NET Developer — January 2024 – Present
-• Developing desktop and web applications using C#.NET and SQL Server
-• Collaborating with senior developers for code reviews and project planning
-• Maintaining and updating existing software tools and databases
-
-EDUCATION:
-BS Computer Science — University of Swabi (2024) — CGPA: 3.12/4.00
-DAE, DIT — KPBTE (2019)
-
-SKILLS:
-C#, WPF, ASP.NET MVC, Blazor, React, .NET MAUI, SQL Server, Entity Framework, LINQ, Git, HTML/CSS/JavaScript, Bootstrap
-
-PROJECTS:
-Library Management System — Windows Forms application with C#.NET and SQL Server
-POS Utilities & Business Solutions — Data migration and reporting systems
-
-CONTACT:
-Email: Saleemjan3344@gmail.com
-Phone: +92-310-8291930
-Address: Swabi, Pakistan`;
-      const blob = new Blob([cvText], { type: 'text/plain' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'SaleemJan_CV.txt';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    });
-  </script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
