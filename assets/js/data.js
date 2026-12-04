@@ -274,7 +274,7 @@ window.PORTFOLIO = {
   ],
 
   education: [
-    { title: "BS Computer Science", place: "University of Swabi (Govt. Post Graduate College Swabi)", period: "2019 – 2023", detail: "CGPA 3.12 / 4.00" },
+    { title: "BS Computer Science", place: "University of Swabi (Govt. Post Graduate College Swabi)", period: "2019 – 2025", detail: "CGPA 3.12 / 4.00" },
     { title: "DAE (Electrical) and DIT", place: "KPBTE Peshawar", period: "2019", detail: "" }
   ],
 
